@@ -9,7 +9,7 @@
 :root{--bg:#070d1a;--bg2:#0c1527;--card:#111c33;--card2:#172545;--line:#243558;--fg:#e9eefb;--dim:#94a5c8;--a:#4da3ff;--b:#8b5cf6;--c:#22d3a6;--shadow:0 12px 34px rgba(0,0,0,.4)}
 :root[data-theme="light"]{--bg:#f2f5fb;--bg2:#e6ecf8;--card:#fff;--card2:#f4f7ff;--line:#d5def0;--fg:#13203b;--dim:#586a8c;--a:#1769e0;--b:#6d3fe8;--c:#07906f;--shadow:0 10px 26px rgba(30,60,120,.13)}
 *{box-sizing:border-box}html{scroll-behavior:smooth}
-body{margin:0;font-family:"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;color:var(--fg);background:var(--bg);transition:background .3s,color .3s;line-height:1.5}
+body{margin:0;font-family:"Segoe UI",system-ui,-apple-system,Roboto,Arial,"PingFang SC","Microsoft YaHei","Noto Sans SC","Hiragino Sans GB",sans-serif;color:var(--fg);background:var(--bg);transition:background .3s,color .3s;line-height:1.5}
 body::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;background:radial-gradient(900px 500px at 85% -5%,color-mix(in srgb,var(--b) 24%,transparent),transparent 60%),radial-gradient(800px 500px at -5% 8%,color-mix(in srgb,var(--a) 22%,transparent),transparent 60%)}
 #bg{position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.5}
 a{color:inherit}
@@ -118,7 +118,7 @@ kbd{border:1px solid var(--line);border-bottom-width:2px;border-radius:5px;paddi
 #lang b{padding:8px 10px;font-weight:700;font-size:12px;color:var(--dim);letter-spacing:.04em}
 #lang b.on{background:var(--a);color:#fff}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
-@media(max-width:520px){.grid{grid-template-columns:1fr}.hero{padding-top:44px}.logo{font-size:12px;line-height:1.15}nav .wrap{gap:8px}.links{gap:2px}.links .btn{padding:7px 9px}#lang b{padding:7px 8px}}
+@media(max-width:520px){.grid{grid-template-columns:1fr}.hero{padding-top:44px}.logo{font-size:12px;line-height:1.15}nav .wrap{gap:8px}.links{gap:2px}.links .btn{padding:7px 9px}#lang b{padding:7px 6px;font-size:11px;letter-spacing:0}.links .btn,#theme{white-space:nowrap}#theme{padding:7px 8px}nav .wrap{gap:4px}.logo{max-width:92px}}
 </style>
 </head>
 <body>
@@ -128,7 +128,7 @@ kbd{border:1px solid var(--line);border-bottom-width:2px;border-radius:5px;paddi
   <a class="logo" href="#top"><i><svg viewBox="0 0 24 24"><path d="M3 15l1.5-5A2 2 0 0 1 6.4 8.5h11.2a2 2 0 0 1 1.9 1.5L21 15v3H3z"/><circle cx="7.5" cy="17.5" r="1.6"/><circle cx="16.5" cy="17.5" r="1.6"/></svg></i>Automotive Knowledge Hub</a>
   <div class="links">
     <a href="#path" data-i="navPath">Learning path</a><a href="#sims" class="keep" data-i="navSims">Simulators</a><a href="#glossary" data-i="navGl">Glossary</a><a href="#quiz" data-i="navQuiz">Quiz</a><a href="#share" data-i="navShare">Share</a>
-    <button class="btn" id="lang" data-ia="langAria" aria-label="Change language" title="English / Bahasa Malaysia"><b data-l="en">EN</b><b data-l="bm">BM</b></button>
+    <button class="btn" id="lang" data-ia="langAria" aria-label="Change language" title="English / Bahasa Malaysia / 中文"><b data-l="en">EN</b><b data-l="bm">BM</b><b data-l="zh">中文</b></button>
     <button class="btn" id="theme" data-ia="themeAria" data-i="theme" aria-label="Toggle light or dark theme">Theme</button>
   </div>
 </div></nav>
@@ -347,18 +347,102 @@ const QUIZ = [
     w: { en: 'It works backwards from the wanted tool position to the joint angles.', bm: 'Ia mengira ke belakang daripada kedudukan alat yang dikehendaki kepada sudut sendi.' } }
 ];
 
+/* ===== MANDARIN (Simplified Chinese, "zh") translations ===== */
+UI.zh = {
+  title: '汽车知识中心', metaDesc: '学习汽车工程并体验真实的仿真器：汽车解剖、焊接、机器人、CAD、人机工程、质量与 ADAS。',
+  navPath: '学习路径', navSims: '仿真器', navGl: '术语表', navQuiz: '测验', navShare: '分享', theme: '主题', themeAria: '切换浅色或深色主题', langAria: '切换语言',
+  pill: '学习 · 仿真 · 创造', h1: '在<span class="grad">动手尝试</span>中学习汽车工程',
+  heroP: '这是为学生和年轻工程师准备的免费学习中心。通过可在浏览器中运行的真实互动仿真器，探索汽车如何制造、焊接、编程、检验质量，以及如何保障工人的安全。',
+  cta1: '开始探索', cta2: '测试自己', cta3: '随机推荐', statSim: '仿真器', statTop: '主题', statTerm: '关键术语',
+  pathH: '跟随一辆汽车的旅程', pathSub: '选择一个阶段，查看属于该阶段的仿真器。',
+  simsH: '仿真器', simsSub: '每一个都会打开一个在线应用。所有项目的源代码都在 GitHub 上公开，你可以阅读、复制并从中学习。',
+  searchPh: '搜索仿真器（按 / ）', searchAria: '搜索仿真器', chipsAria: '按阶段筛选', all: '全部', empty: '没有符合搜索条件的仿真器。',
+  note: '提示：免费云应用在无人使用时会休眠。如果页面显示正在唤醒，请等待约 30 秒即可启动。标有“网络摄像头”的应用会请求摄像头权限，在光线良好的笔记本或台式电脑上效果最佳。ADAS Pro Nav 还会请求你的位置（GPS）。切勿在驾驶时使用手机应用：请在出发前设置好。',
+  glH: '关键术语', glSub: '点击卡片即可翻转。', flipFront: '点击查看含义',
+  quizH: '快速测验', quizSub: '来自上述仿真器的五道题。',
+  aboutH: '关于本中心',
+  ab1h: '为学习而建', ab1: '仿真器经过简化，方便你清楚地看到核心概念。它们仅用于教学，不能用于真实的设计或安全决策。',
+  ab2h: '开源', ab2: '每个项目的代码都在 GitHub 上。欢迎复刻（fork）、研究并改进它。',
+  ab3h: '共同成长', ab3: '新的仿真器会在完成后陆续加入。欢迎学生提出主题建议。',
+  foot: '快捷键：<kbd>/</kbd> 搜索 · <kbd>T</kbd> 主题 · <kbd>L</kbd> 语言',
+  shareH: '分享本中心', shareSub: '用手机相机扫描二维码即可打开汽车知识中心，也可以复制链接发给朋友或同学。',
+  scanH: '扫码打开', scanP: '用手机相机对准二维码即可，无需安装应用。', copy: '复制链接', shareBtn: '分享…', dl: '下载二维码', print: '打印', qrAria: '汽车知识中心二维码',
+  copied: '链接已复制。', copyFail: '复制失败，请选中链接后手动复制。', shareTitle: '汽车知识中心', shareText: '面向学生的免费汽车工程仿真器。',
+  launch: '启动 ↗', code: 'GitHub 代码', qOf: (n, m) => '第 ' + n + ' 题，共 ' + m + ' 题', next: '下一题', seeScore: '查看得分', again: '再试一次', ok: '回答正确。', no: '不太对。',
+  s1: '满分！做得好！', s2: '不错。试试仿真器来查漏补缺。', s3: '继续加油。打开一个仿真器再试一次。', best: ' 历史最佳：'
+};
+const TAGS_ZH = { 'Beginner friendly': '适合初学者', 'English / Malay tour': '英语 / 马来语导览', 'Webcam': '网络摄像头', 'Welding': '焊接', '3D plots': '3D 图表', 'Materials': '材料', 'Statistics': '统计', 'PDF report': 'PDF 报告', 'Quality': '质量', 'Safety': '安全', 'AI pose tracking': 'AI 姿态追踪', 'Robotics': '机器人', 'AI detection': 'AI 检测', 'Navigation': '导航' };
+const ZH_STAGES = {
+  Design: ['设计', '车辆如何塑形与建模'], Build: ['制造', '机器人、焊接与车身车间'],
+  Quality: ['质量', '测量、控制与改进'], People: ['人员与安全', '保护生产线上的工人']
+};
+const ZH_SIMS = {
+  'Automotive Simulations (student version)': { badge: '从这里开始',
+    desc: '一个仪表板中的一组仿真器，包括 3D 汽车解剖实验室、点焊、焊接数学、汽车工厂流程、激光焊缝跟踪、ADAS 系统和扭矩监测。',
+    learn: ['汽车六大系统如何工作', '焊接物理与自适应控制', '工厂流程、视觉跟踪、ADAS 系统与扭矩质量'] },
+  'AR Gesture CAD Studio': {
+    desc: '手势控制的 3D CAD 工作区。在网络摄像头前用捏合手势移动实体、导入 STL 模型、拉伸草图并组合形状。',
+    learn: ['3D 建模基础与布尔运算', '导入并测量 STL 零件', '以手部追踪作为全新的设计方式'] },
+  'Industrial Robot Cloud Simulator': {
+    desc: '用于汽车作业（如点焊和物料搬运）的工业机器人离线编程仿真器。在 3D 中移动机械臂，并用手势示教位置。',
+    learn: ['机器人运动学与逆运动学', '设置工具与夹具', '通过手势示教机器人程序'] },
+  'Spot Weld Process Simulator': {
+    desc: '绘制多层钢板电阻点焊的焊接叶瓣图（weld lobe）。调整电流、时间和压力，观察熔核增长、飞溅极限和热量动画。',
+    learn: ['什么是焊接叶瓣以及它为何重要', '钢材等级和镀锌层如何影响焊接', '解读 3D 与 2D 工艺窗口'] },
+  'Process Capability Study': {
+    desc: '输入测量数据，即可得到平均值、标准差、Cp、Cpk 和每百万缺陷数（PPM），并附有控制图、直方图和 PDF 审核报告。',
+    learn: ['Cp 与 Cpk，以及“能力充足”的含义', '控制图与直方图', '把数据变成质量报告'] },
+  'Ergonomic Risk Evaluation (REBA)': {
+    desc: '利用网络摄像头追踪身体姿势，用 REBA 方法评分，并用 NIOSH 公式检查搬举作业。可导出 PDF 审核报告。',
+    learn: ['REBA 如何评估躯干、颈部、手臂和腿部', '推荐重量限值与搬举指数', '识别生产线上的危险姿势'] },
+  'Smartphone ADAS Pro': {
+    desc: '把手机摄像头变成驾驶辅助演示。它能检测车辆、行人、动物、路标和红绿灯，用蓝色标出白色车道线，并在车辆偏离车道时发出警告。',
+    learn: ['基于摄像头的 L2 级 ADAS 如何“看”路', '车道偏离与碰撞预警', '为什么手机上的边缘计算能保持高速'] },
+  'ADAS Pro + Navigation': { badge: '新',
+    desc: 'ADAS Pro 的手机独立版，现已加入导航。新增 GPS 车速、地图限速、目的地搜索和逐向语音导航（英语或马来语）、小地图、车道提示，以及可投射到挡风玻璃的镜像 HUD。',
+    learn: ['GPS、地图和摄像头如何在驾驶辅助系统中协同工作', '限速、超速警告与路线引导', '抬头显示（HUD）如何向驾驶员呈现信息'] }
+};
+const ZH_TERMS = [
+  ['白车身（Body-in-white）', '汽车在喷漆、装门和内饰之前的焊接钢制车身壳体。'],
+  ['阿克曼转向（Ackermann steering）', '转弯时内侧前轮比外侧前轮转得更多，使两个轮胎都能顺畅地滚过弯道。'],
+  ['差速器（Differential）', '把驱动力分配给两个车轮，使它们在转弯时能以不同的速度旋转。'],
+  ['焊接叶瓣（Weld lobe）', '能得到良好点焊的电流与时间范围：太低则焊点不牢，太高则会喷出熔融金属。'],
+  ['焊核（Weld nugget）', '点焊中把钢板连接在一起、先熔化后凝固的小区域。'],
+  ['动态电阻（Dynamic resistance）', '焊接过程中点焊处电阻的变化。控制器利用它进行自适应调节。'],
+  ['逆运动学（Inverse kinematics）', '计算让工具到达指定位置所需的机器人关节角度。'],
+  ['工具中心点（TCP）', '机器人工具的工作点，例如焊枪的尖端。'],
+  ['Cp 与 Cpk', '衡量工艺落在规格限内的程度。Cpk 达到 1.33 或以上通常称为能力充足。'],
+  ['防错（Poka-yoke）', '防错设计：让某一步骤不可能出错，或出错时立即被发现。'],
+  ['REBA', '快速全身评估（Rapid Entire Body Assessment）：评价工作姿势风险高低的评分方法。'],
+  ['搬举指数（Lifting Index）', '负荷除以推荐重量限值。大于 1 表示该搬举作业有风险。']
+];
+const ZH_QUIZ = [
+  { q: '某工艺的 Cpk = 0.8，这意味着什么？', o: ['能力充足，可以安全运行', '能力不足：会有太多零件超出规格限', '工艺完全居中', '样本量太小'], w: 'Cpk 低于 1.00 表示能力不足，通常目标是 1.33 或以上。' },
+  { q: '焊接叶瓣（weld lobe）的作用是什么？', o: ['显示最佳的机器人速度', '标出既能得到良好焊点又不会飞溅的参数设置', '测量油漆厚度', '列出钢材等级'], w: '叶瓣是能形成良好熔核的电流、时间（和压力）的操作窗口。' },
+  { q: '在阿克曼转向中，转弯时哪个前轮转得更多？', o: ['外侧车轮', '内侧车轮', '两个一样', '都不是：由后轮转动'], w: '内侧车轮走的圆更小，所以必须转过更大的角度。' },
+  { q: '搬举指数大于 1 说明什么？', o: ['搬举在安全限值之内', '负荷比需要的更轻', '搬举有风险，应重新设计', '工人个子很高'], w: '搬举指数 = 负荷 / 推荐重量限值。大于 1 表示风险较高。' },
+  { q: '逆运动学对机器人起什么作用？', o: ['求出让工具到达目标位置的关节角度', '测量焊接电流', '统计生产线上的零件', '绘制 CAD 模型'], w: '它从期望的工具位置反推出各关节的角度。' }
+];
+(function mergeZh() {
+  STAGES.forEach(s => { const z = ZH_STAGES[s.id]; s.t.zh = z[0]; s.x.zh = z[1]; });
+  SIMS.forEach(m => { const z = ZH_SIMS[m.title]; m.desc.zh = z.desc; m.learn.zh = z.learn; if (m.badge && z.badge) m.badge.zh = z.badge; });
+  TERMS.forEach((t, i) => { t.t.zh = ZH_TERMS[i][0]; t.d.zh = ZH_TERMS[i][1]; });
+  QUIZ.forEach((k, i) => { k.q.zh = ZH_QUIZ[i].q; k.o.zh = ZH_QUIZ[i].o; k.w.zh = ZH_QUIZ[i].w; });
+})();
+const LANGS = ['en', 'bm', 'zh'];
+
 /* ===== code below needs no editing ===== */
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const store = { get(k, d) { try { const v = localStorage.getItem(k); return v === null ? d : JSON.parse(v); } catch (e) { return d; } }, set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { } } };
-let stage = 'All', lang = store.get('hub.lang', /^(ms|id)/i.test(navigator.language || '') ? 'bm' : 'en'), first = true;
-if (lang !== 'en' && lang !== 'bm') lang = 'en';
+let stage = 'All', lang = store.get('hub.lang', /^(ms|id)/i.test(navigator.language || '') ? 'bm' : /^zh/i.test(navigator.language || '') ? 'zh' : 'en'), first = true;
+if (!LANGS.includes(lang)) lang = 'en';
 const tr = k => UI[lang][k];
-const tagTxt = t => lang === 'bm' ? (TAGS_BM[t] || t) : t;
+const tagTxt = t => lang === 'bm' ? (TAGS_BM[t] || t) : lang === 'zh' ? (TAGS_ZH[t] || t) : t;
 
 /* static text */
 function applyStatic() {
   const U = UI[lang];
-  document.documentElement.lang = lang === 'bm' ? 'ms' : 'en'; document.title = U.title; $('meta[name=description]').setAttribute('content', U.metaDesc);
+  document.documentElement.lang = lang === 'bm' ? 'ms' : lang === 'zh' ? 'zh-CN' : 'en'; document.title = U.title; $('meta[name=description]').setAttribute('content', U.metaDesc);
   $$('[data-i]').forEach(el => { el.textContent = U[el.dataset.i]; });
   $$('[data-ih]').forEach(el => { el.innerHTML = U[el.dataset.ih]; });
   $$('[data-ip]').forEach(el => el.setAttribute('placeholder', U[el.dataset.ip]));
@@ -370,7 +454,7 @@ function renderStages() {
   const steps = $('#steps'); steps.innerHTML = '';
   STAGES.forEach(s => { const b = document.createElement('button'); b.className = 'step'; b.style.setProperty('--sc', s.color); b.setAttribute('aria-pressed', stage === s.id); b.innerHTML = '<b>' + s.t[lang] + '</b><span>' + s.x[lang] + '</span>'; b.onclick = () => { setStage(stage === s.id ? 'All' : s.id); document.getElementById('sims').scrollIntoView({ behavior: 'smooth' }); }; steps.appendChild(b); });
   const chips = $('#chips'); chips.innerHTML = '';
-  [{ id: 'All', t: { en: UI.en.all, bm: UI.bm.all } }].concat(STAGES).forEach(s => { const b = document.createElement('button'); b.className = 'chip'; b.textContent = s.t[lang]; b.dataset.id = s.id; b.setAttribute('aria-pressed', s.id === stage); b.onclick = () => setStage(s.id); chips.appendChild(b); });
+  [{ id: 'All', t: { en: UI.en.all, bm: UI.bm.all, zh: UI.zh.all } }].concat(STAGES).forEach(s => { const b = document.createElement('button'); b.className = 'chip'; b.textContent = s.t[lang]; b.dataset.id = s.id; b.setAttribute('aria-pressed', s.id === stage); b.onclick = () => setStage(s.id); chips.appendChild(b); });
 }
 function setStage(id) { stage = id; $$('.chip').forEach(x => x.setAttribute('aria-pressed', x.dataset.id === id)); $$('.step').forEach((x, i) => x.setAttribute('aria-pressed', STAGES[i].id === id)); apply(); }
 /* cards */
@@ -379,8 +463,8 @@ function renderCards() {
   SIMS.forEach((m, i) => {
     const st = STAGES.find(s => s.id === m.stage), c = document.createElement('article'); c.className = 'card'; c.style.setProperty('--c1', m.color); c.dataset.stage = m.stage;
     if (first) c.style.animationDelay = (i * 70) + 'ms'; else c.style.animation = 'none';
-    c.dataset.s = [m.title, m.desc.en, m.desc.bm, st.t.en, st.t.bm, m.tags.join(' '), m.tags.map(t => TAGS_BM[t] || t).join(' '), m.learn.en.join(' '), m.learn.bm.join(' ')].join(' ').toLowerCase();
-    c.innerHTML = (m.badge ? '<span class="badge">' + m.badge[lang].toUpperCase() + '</span>' : '') +
+    c.dataset.s = [m.title, m.desc.en, m.desc.bm, m.desc.zh, st.t.en, st.t.bm, st.t.zh, m.tags.join(' '), m.tags.map(t => TAGS_BM[t] || t).join(' '), m.tags.map(t => TAGS_ZH[t] || t).join(' '), m.learn.en.join(' '), m.learn.bm.join(' '), m.learn.zh.join(' ')].join(' ').toLowerCase();
+    c.innerHTML = (m.badge ? '<span class="badge">' + (m.badge[lang] || m.badge.en).toUpperCase() + '</span>' : '') +
       '<div class="top"><div class="ic"><svg viewBox="0 0 24 24">' + m.icon + '</svg></div><div><div class="kind">' + st.t[lang] + '</div><h3>' + m.title + '</h3></div></div>' +
       '<p>' + m.desc[lang] + '</p><ul class="learn">' + m.learn[lang].map(x => '<li>' + x + '</li>').join('') + '</ul>' +
       '<div class="tags">' + m.tags.map(t => '<span class="tag' + (t === 'Webcam' ? ' cam' : '') + '">' + (t === 'Webcam' ? '📷 ' : '') + tagTxt(t) + '</span>').join('') + '</div>' +
@@ -412,7 +496,8 @@ function showQ() {
 }
 function renderAll() { applyStatic(); renderStages(); renderCards(); renderTerms(); showQ(); first = false; }
 function setLang(l) { lang = l; store.set('hub.lang', l); renderAll(); }
-$('#lang').onclick = () => setLang(lang === 'en' ? 'bm' : 'en');
+const nextLang = () => LANGS[(LANGS.indexOf(lang) + 1) % LANGS.length];
+$('#lang').onclick = e => { const b = e.target.closest('b[data-l]'); setLang(b && b.dataset.l !== lang ? b.dataset.l : nextLang()); };
 renderAll();
 
 /* counters */
@@ -425,7 +510,7 @@ setTheme(store.get('hub.theme', matchMedia('(prefers-color-scheme: light)').matc
 const flip = () => setTheme(document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark');
 $('#theme').onclick = flip;
 $('#rand').onclick = () => { const m = SIMS[Math.floor(Math.random() * SIMS.length)]; window.open(m.live, '_blank', 'noopener'); };
-addEventListener('keydown', e => { if (e.ctrlKey || e.metaKey || e.altKey) return; const typing = /input|textarea/i.test(document.activeElement.tagName); if (e.key === 'Escape') { $('#q').value = ''; $('#q').blur(); apply(); return; } if (typing) return; if (e.key === '/') { e.preventDefault(); $('#sims').scrollIntoView(); $('#q').focus(); } else if (e.key.toLowerCase() === 't') flip(); else if (e.key.toLowerCase() === 'l') setLang(lang === 'en' ? 'bm' : 'en'); });
+addEventListener('keydown', e => { if (e.ctrlKey || e.metaKey || e.altKey) return; const typing = /input|textarea/i.test(document.activeElement.tagName); if (e.key === 'Escape') { $('#q').value = ''; $('#q').blur(); apply(); return; } if (typing) return; if (e.key === '/') { e.preventDefault(); $('#sims').scrollIntoView(); $('#q').focus(); } else if (e.key.toLowerCase() === 't') flip(); else if (e.key.toLowerCase() === 'l') setLang(nextLang()); });
 const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) $$('.links a').forEach(a => a.classList.toggle('on', a.getAttribute('href') === '#' + e.target.id)); }), { rootMargin: '-45% 0px -50% 0px' });
 ['path', 'sims', 'glossary', 'quiz', 'share'].forEach(id => io.observe(document.getElementById(id)));
 
