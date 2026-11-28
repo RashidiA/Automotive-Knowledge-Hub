@@ -20,10 +20,10 @@ Connect mathematics, engineering principles and real automotive practice in one 
 | **Simulators** | Eight cards with a short description, what you will learn, tags, a **Launch** button for the live app and a link to the source code. Search and stage filters included. |
 | **Key terms** | 12 flip cards explaining terms such as body-in-white, Ackermann steering, weld lobe, Cpk, poka-yoke, REBA and Lifting Index. |
 | **Quick quiz** | Five questions based on the simulators, with instant feedback and a saved best score. |
-| **Two languages** | Switch between **English and Bahasa Malaysia** with the EN / BM button. Everything is translated: menus, simulator cards, key terms and the quiz. Your choice is saved in the browser, and the first visit follows your device language. |
+| **Three languages** | Switch between **English, Bahasa Malaysia and Mandarin (中文, Simplified Chinese)** with the EN / BM / 中文 button. Everything is translated: menus, simulator cards, key terms and the quiz. Search also works in all three languages. Your choice is saved in the browser, and the first visit follows your device language. |
 | **Extras** | Dark and light themes, keyboard shortcuts, animated background, mobile-friendly layout. |
 
-**Keyboard shortcuts:** `/` search · `T` switch theme · `L` switch language · `Esc` clear search
+**Keyboard shortcuts:** `/` search · `T` switch theme · `L` cycle language (EN → BM → 中文) · `Esc` clear search
 
 ---
 
@@ -62,11 +62,14 @@ Everything is edited at the top of the `<script>` section in `index.html`:
 
 | List | Use it to |
 |---|---|
-| `SIMS` | Add, remove or reword simulators (title, stage, colour, description, three learning points, tags, live link, repository link, icon). Descriptions and learning points have an English `en` and a Bahasa Malaysia `bm` version. |
+| `SIMS` | Add, remove or reword simulators (title, stage, colour, description, three learning points, tags, live link, repository link, icon). Descriptions and learning points have an English `en` and a Bahasa Malaysia `bm` version; the Mandarin version goes in `ZH_SIMS` (see below). |
 | `STAGES` | Rename or add journey stages (`t` = name, `x` = description, each with `en` and `bm`). A simulator's `stage` must match a stage `id`. |
 | `TERMS` | Add or edit key-term flip cards (`t` = term, `d` = meaning, each with `en` and `bm`). |
 | `QUIZ` | Add questions (`q` question, `o` options, `w` explanation, each with `en` and `bm`; `a` is the index of the correct option starting at 0). |
-| `UI` | Edit the page texts, buttons and quiz messages in both languages. Tags are translated in `TAGS_BM`. |
+| `UI` | Edit the page texts, buttons and quiz messages. English (`en`) and Bahasa Malaysia (`bm`) are at the top; Mandarin is `UI.zh`. Tags are translated in `TAGS_BM` and `TAGS_ZH`. |
+| `ZH_STAGES`, `ZH_SIMS`, `ZH_TERMS`, `ZH_QUIZ` | The Mandarin text for stages, simulators (matched by `title`), terms and quiz questions (matched by order). When you add a simulator, term or quiz question, add its Mandarin entry here too. |
+
+**Adding another language:** add its code to `LANGS`, a `UI.<code>` block, a tag map, and translations merged in the same way as the `mergeZh` function, then add a button inside `#lang`.
 
 After editing, commit the change. GitHub Pages republishes the site within a minute or two.
 
